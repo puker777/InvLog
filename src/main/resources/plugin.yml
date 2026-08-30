@@ -1,0 +1,20 @@
+name: InvLogger
+version: ${project.version}
+main: ru.invlogger.Main
+api-version: "1.16"
+author: puk777
+description: Inventory snapshot logging and restore.
+commands:
+  invlog:
+    description: Open the inventory history of a player, or manage the plugin.
+    usage: /invlog <player|reload|status|wipe>
+permissions:
+  invlog.use:
+    description: Allows opening the inventory history GUI.
+    default: op
+  invlog.reload:
+    description: Allows /invlog reload and /invlog status.
+    default: op
+  invlog.wipe:
+    description: Allows /invlog wipe, which deletes every logged snapshot.
+    default: op

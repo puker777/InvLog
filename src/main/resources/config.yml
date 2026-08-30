@@ -1,0 +1,45 @@
+# Where snapshots are stored.
+# type: sqlite (no setup required) or mysql (shared across a network of servers).
+storage:
+  type: sqlite
+  sqlite:
+    file: "invlogger.db"
+  mysql:
+    host: "localhost"
+    port: 3306
+    database: "invlogger"
+    username: "root"
+    password: ""
+    pool-size: 10
+    parameters: "useSSL=false&allowPublicKeyRetrieval=true&characterEncoding=utf8"
+
+# Identifier written into every snapshot, useful when several servers share one MySQL database.
+# Leave empty to detect it from the INVLOGGER_SERVER_NAME environment variable,
+# then server.properties, then the server directory name.
+server-name: ""
+
+# Automatic removal of snapshots older than this many days. 0 disables it.
+purge-older-than-days: 30
+
+# How many snapshots the history GUI loads per player.
+history-limit: 200
+
+# Delay in ticks before the join snapshot is taken.
+# Gives cross-server synchronisation plugins (HuskSync and similar) time to load the real inventory.
+join-log-delay-ticks: 20
+
+# Whether the ender chest is included, per event type.
+log-ender-chest:
+  on-join: true
+  on-quit: true
+  on-death: true
+  on-kill: true
+
+# Persistent Data Container keys ignored when two snapshots are compared.
+# Case insensitive, matched as a substring of the full key.
+ignored-pdc-keys:
+  - "timestamp"
+  - "uuid"
+  - "session"
+  - "sync"
+  - "husksync"
