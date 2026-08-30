@@ -1,4 +1,4 @@
-package ru.invlogger.storage;
+package ru.invlog.storage;
 
 import com.zaxxer.hikari.HikariConfig;
 import com.zaxxer.hikari.HikariDataSource;
@@ -61,13 +61,13 @@ public final class Database implements AutoCloseable {
         Dialect dialect = Dialect.fromConfig(section != null ? section.getString("type") : null);
 
         HikariConfig hikari = new HikariConfig();
-        hikari.setPoolName("InvLogger-pool");
+        hikari.setPoolName("InvLog-pool");
         hikari.setConnectionTimeout(TimeUnit.SECONDS.toMillis(10));
 
         if (dialect.isMySQL()) {
             String host = section.getString("mysql.host", "localhost");
             int port = section.getInt("mysql.port", 3306);
-            String database = section.getString("mysql.database", "invlogger");
+            String database = section.getString("mysql.database", "invlog");
             String parameters = section.getString("mysql.parameters",
                     "useSSL=false&allowPublicKeyRetrieval=true&characterEncoding=utf8");
 
@@ -76,7 +76,7 @@ public final class Database implements AutoCloseable {
             hikari.setPassword(section.getString("mysql.password", ""));
             hikari.setMaximumPoolSize(section.getInt("mysql.pool-size", 10));
         } else {
-            String fileName = section != null ? section.getString("sqlite.file", "invlogger.db") : "invlogger.db";
+            String fileName = section != null ? section.getString("sqlite.file", "invlog.db") : "invlog.db";
             File file = new File(dataFolder, fileName);
             File parent = file.getParentFile();
             if (parent != null && !parent.exists() && !parent.mkdirs()) {
@@ -88,7 +88,7 @@ public final class Database implements AutoCloseable {
 
         AtomicInteger counter = new AtomicInteger();
         ThreadFactory factory = runnable -> {
-            Thread thread = new Thread(runnable, "InvLogger-db-" + counter.incrementAndGet());
+            Thread thread = new Thread(runnable, "InvLog-db-" + counter.incrementAndGet());
             thread.setDaemon(true);
             return thread;
         };

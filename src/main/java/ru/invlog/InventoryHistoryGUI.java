@@ -1,4 +1,4 @@
-package ru.invlogger;
+package ru.invlog;
 
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.TextDecoration;
@@ -16,9 +16,9 @@ import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.InventoryHolder;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
-import ru.invlogger.api.InventoryRestoreEvent;
-import ru.invlogger.storage.Database;
-import ru.invlogger.storage.Schema;
+import ru.invlog.api.InventoryRestoreEvent;
+import ru.invlog.storage.Database;
+import ru.invlog.storage.Schema;
 
 import java.sql.ResultSet;
 import java.util.ArrayList;
@@ -33,7 +33,7 @@ import java.util.concurrent.ConcurrentHashMap;
 /**
  * The chest based interface for browsing, comparing and restoring snapshots.
  *
- * <p>Restores always fire {@link ru.invlogger.api.InventoryRestoreEvent} before touching the player.
+ * <p>Restores always fire {@link ru.invlog.api.InventoryRestoreEvent} before touching the player.
  */
 public final class InventoryHistoryGUI implements Listener {
 

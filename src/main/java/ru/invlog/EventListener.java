@@ -1,4 +1,4 @@
-package ru.invlogger;
+package ru.invlog;
 
 import org.bukkit.Location;
 import org.bukkit.entity.Player;

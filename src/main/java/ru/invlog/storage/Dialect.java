@@ -1,4 +1,4 @@
-package ru.invlogger.storage;
+package ru.invlog.storage;
 
 import java.util.Locale;
 

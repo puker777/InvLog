@@ -1,6 +1,6 @@
-name: InvLogger
+name: InvLog
 version: ${project.version}
-main: ru.invlogger.Main
+main: ru.invlog.Main
 api-version: "1.16"
 author: puk777
 description: Inventory snapshot logging and restore.

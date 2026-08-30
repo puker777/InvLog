@@ -1,4 +1,4 @@
-package ru.invlogger;
+package ru.invlog;
 
 import java.sql.Timestamp;
 

@@ -1,10 +1,10 @@
-# InvLogger
+# InvLog
 
 **English** · [Русский](README.ru.md)
 
 Inventory snapshot logging and restore for Paper and Spigot servers.
 
-InvLogger records what a player was carrying at the moments that matter — join, quit, death, kill — and gives administrators a chest interface to browse those snapshots, diff them against each other, and hand any of them back.
+InvLog records what a player was carrying at the moments that matter — join, quit, death, kill — and gives administrators a chest interface to browse those snapshots, diff them against each other, and hand any of them back.
 
 - **Works out of the box.** SQLite by default, no database to set up. Switch to MySQL when several servers should share one history.
 - **Nothing is thrown away on a bad item.** An item that fails to serialise becomes a labelled barrier with an error code instead of costing you the rest of the inventory.
@@ -14,8 +14,8 @@ InvLogger records what a player was carrying at the moments that matter — join
 
 ## Installation
 
-1. Drop `InvLogger-2.0.0.jar` into `plugins/`.
-2. Start the server. `plugins/InvLogger/` is created with `config.yml`, `messages.yml` and `messages_en.yml`.
+1. Drop `InvLog-2.0.0.jar` into `plugins/`.
+2. Start the server. `plugins/InvLog/` is created with `config.yml`, `messages.yml` and `messages_en.yml`.
 3. That is it — SQLite needs no further setup.
 
 Requires Java 17 and a Paper or Spigot server on 1.16 or newer.
@@ -47,11 +47,11 @@ Pick a snapshot to see exactly what the player was holding, including armour, of
 storage:
   type: sqlite          # or: mysql
   sqlite:
-    file: "invlogger.db"
+    file: "invlog.db"
   mysql:
     host: "localhost"
     port: 3306
-    database: "invlogger"
+    database: "invlog"
     username: "root"
     password: ""
 ```
@@ -60,7 +60,7 @@ Other keys worth knowing:
 
 | Key | Default | Meaning |
 | --- | --- | --- |
-| `server-name` | `""` | Written into every snapshot. Leave empty to detect it from `INVLOGGER_SERVER_NAME`, then `server.properties`, then the server directory |
+| `server-name` | `""` | Written into every snapshot. Leave empty to detect it from `INVLOG_SERVER_NAME`, then `server.properties`, then the server directory |
 | `purge-older-than-days` | `30` | Snapshots older than this are removed automatically. `0` disables rotation |
 | `history-limit` | `200` | How many snapshots the GUI loads per player |
 | `join-log-delay-ticks` | `20` | Delay before the join snapshot, so cross-server sync plugins finish loading first |
@@ -110,7 +110,7 @@ Every restore is written to `restores.log` alongside the console, recording whic
 mvn clean package
 ```
 
-The jar lands in `target/InvLogger-2.0.0.jar`. It is around 13 MB because the SQLite driver bundles native libraries for every platform.
+The jar lands in `target/InvLog-2.0.0.jar`. It is around 13 MB because the SQLite driver bundles native libraries for every platform.
 
 ## License
 

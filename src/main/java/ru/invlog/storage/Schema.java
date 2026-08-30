@@ -1,4 +1,4 @@
-package ru.invlogger.storage;
+package ru.invlog.storage;
 
 /**
  * DDL for the {@code inventory_logs} table in both supported dialects.

@@ -1,4 +1,4 @@
-# InvLogger messages, Russian by default.
+# InvLog messages, Russian by default.
 # To switch to English, copy messages_en.yml over this file.
 # Missing keys fall back to the built-in defaults, so partial files are safe.
 
@@ -6,8 +6,8 @@ console:
   storage-ready: "Хранилище готово ({dialect})."
   storage-failed: "Не удалось инициализировать базу данных: {error}"
   table-failed: "Не удалось создать таблицу логов: {error}"
-  enabled: "InvLogger запущен. Идентификатор сервера: {server}"
-  disabled: "InvLogger выгружен."
+  enabled: "InvLog запущен. Идентификатор сервера: {server}"
+  disabled: "InvLog выгружен."
   properties-failed: "Не удалось прочитать server.properties: {error}"
   batch-failed: "Ошибка batch-вставки: {error}"
   requeued: "Поставлено на повтор: {count} из {total} записей."
@@ -43,7 +43,7 @@ command:
   no-permission: "§cНедостаточно прав."
   player-only: "§cИсторию может открыть только игрок."
   reloaded: "§aКонфигурация перезагружена. Сервер: §f{server}"
-  status-header: "§6=== InvLogger ==="
+  status-header: "§6=== InvLog ==="
   status-server: "§eСервер: §f{server}"
   status-storage: "§eХранилище: §f{dialect}"
   status-queue: "§eОчередь: §f{count} записей"

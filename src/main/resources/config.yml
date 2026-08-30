@@ -3,18 +3,18 @@
 storage:
   type: sqlite
   sqlite:
-    file: "invlogger.db"
+    file: "invlog.db"
   mysql:
     host: "localhost"
     port: 3306
-    database: "invlogger"
+    database: "invlog"
     username: "root"
     password: ""
     pool-size: 10
     parameters: "useSSL=false&allowPublicKeyRetrieval=true&characterEncoding=utf8"
 
 # Identifier written into every snapshot, useful when several servers share one MySQL database.
-# Leave empty to detect it from the INVLOGGER_SERVER_NAME environment variable,
+# Leave empty to detect it from the INVLOG_SERVER_NAME environment variable,
 # then server.properties, then the server directory name.
 server-name: ""
 

@@ -1,4 +1,4 @@
-package ru.invlogger;
+package ru.invlog;
 
 /**
  * Converts between a player level plus bar progress and a total experience point count.

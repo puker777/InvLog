@@ -1,4 +1,4 @@
-package ru.invlogger.api;
+package ru.invlog.api;
 
 import org.bukkit.entity.Player;
 import org.bukkit.event.Cancellable;

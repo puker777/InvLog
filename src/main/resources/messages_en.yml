@@ -1,12 +1,12 @@
-# English translation for InvLogger.
+# English translation for InvLog.
 # Copy this file over messages.yml to use it.
 
 console:
   storage-ready: "Storage ready ({dialect})."
   storage-failed: "Could not initialise the database: {error}"
   table-failed: "Could not create the log table: {error}"
-  enabled: "InvLogger enabled. Server id: {server}"
-  disabled: "InvLogger disabled."
+  enabled: "InvLog enabled. Server id: {server}"
+  disabled: "InvLog disabled."
   properties-failed: "Could not read server.properties: {error}"
   batch-failed: "Batch insert failed: {error}"
   requeued: "Requeued {count} of {total} entries."
@@ -42,7 +42,7 @@ command:
   no-permission: "§cYou do not have permission."
   player-only: "§cOnly a player can open the history GUI."
   reloaded: "§aConfiguration reloaded. Server id: §f{server}"
-  status-header: "§6=== InvLogger ==="
+  status-header: "§6=== InvLog ==="
   status-server: "§eServer id: §f{server}"
   status-storage: "§eStorage: §f{dialect}"
   status-queue: "§eQueued entries: §f{count}"

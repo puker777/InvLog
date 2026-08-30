@@ -1,4 +1,4 @@
-package ru.invlogger;
+package ru.invlog;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -126,7 +126,7 @@ public final class InventorySerializer {
             logger.severe(msg("console.serializer-base64-failed", "code", errId, "error", t.getMessage()));
 
             Map<String, Object> errJson = new LinkedHashMap<>();
-            errJson.put("invlogger_format_version", 2);
+            errJson.put("invlog_format_version", 2);
             errJson.put("status", "FAILED");
             errJson.put("error_message", errId);
             return GSON.toJson(errJson);
@@ -176,7 +176,7 @@ public final class InventorySerializer {
         }
 
         Map<String, Object> root = new LinkedHashMap<>();
-        root.put("invlogger_format_version", 2);
+        root.put("invlog_format_version", 2);
 
         boolean hasBarriers = summaryStr.contains("BARRIER(error:") || enderSummary.contains("BARRIER(error:");
         root.put("status", hasBarriers ? "PARTIAL" : "OK");

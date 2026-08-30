@@ -1,4 +1,4 @@
-package ru.invlogger;
+package ru.invlog;
 
 import org.junit.jupiter.api.Test;
 import java.util.HashMap;
