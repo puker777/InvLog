@@ -1,4 +1,4 @@
-package ru.invlog;
+package hp.invlog.puker777;
 
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.plugin.Plugin;

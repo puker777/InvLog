@@ -1,4 +1,4 @@
-package ru.invlog;
+package hp.invlog.puker777;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -8,8 +8,8 @@ import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.scheduler.BukkitTask;
-import ru.invlog.storage.Database;
-import ru.invlog.storage.Schema;
+import hp.invlog.puker777.storage.Database;
+import hp.invlog.puker777.storage.Schema;
 
 import java.io.File;
 import java.nio.charset.StandardCharsets;

@@ -1,4 +1,4 @@
-package ru.invlog.storage;
+package hp.invlog.puker777.storage;
 
 /**
  * DDL for the {@code inventory_logs} table in both supported dialects.

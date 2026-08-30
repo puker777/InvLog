@@ -1,6 +1,6 @@
 name: InvLog
 version: ${project.version}
-main: ru.invlog.Main
+main: hp.invlog.puker777.Main
 api-version: "1.16"
 author: puk777
 description: Inventory snapshot logging and restore.

@@ -1,4 +1,4 @@
-package ru.invlog.storage;
+package hp.invlog.puker777.storage;
 
 import com.zaxxer.hikari.HikariConfig;
 import com.zaxxer.hikari.HikariDataSource;

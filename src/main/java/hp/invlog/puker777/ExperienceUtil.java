@@ -1,4 +1,4 @@
-package ru.invlog;
+package hp.invlog.puker777;
 
 /**
  * Converts between a player level plus bar progress and a total experience point count.

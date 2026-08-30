@@ -1,4 +1,4 @@
-package ru.invlog;
+package hp.invlog.puker777;
 
 import java.util.concurrent.atomic.AtomicBoolean;
 

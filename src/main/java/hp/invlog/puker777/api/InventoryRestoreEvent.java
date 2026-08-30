@@ -1,4 +1,4 @@
-package ru.invlog.api;
+package hp.invlog.puker777.api;
 
 import org.bukkit.entity.Player;
 import org.bukkit.event.Cancellable;
