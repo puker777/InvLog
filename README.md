@@ -1,5 +1,7 @@
 # InvLogger
 
+**English** · [Русский](README.ru.md)
+
 Inventory snapshot logging and restore for Paper and Spigot servers.
 
 InvLogger records what a player was carrying at the moments that matter — join, quit, death, kill — and gives administrators a chest interface to browse those snapshots, diff them against each other, and hand any of them back.
