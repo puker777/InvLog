@@ -55,6 +55,18 @@ command:
   wipe-done: "§aLog table wiped."
   wipe-error: "§cThe wipe failed, see the console."
   wipe-interrupted: "§cThe wipe was interrupted."
+  help-line: "§8§m                                                  "
+  help-header: "  §6§lInvLog §8· §7inventory history"
+  help-history: "  §e/invlog §f<player>"
+  help-history-desc: "     §7Open the snapshot history of a player"
+  help-status: "  §e/invlog status"
+  help-status-desc: "     §7Write queue, storage backend, server id"
+  help-reload: "  §e/invlog reload"
+  help-reload-desc: "     §7Reload config.yml and messages.yml"
+  help-wipe: "  §c/invlog wipe"
+  help-wipe-desc: "     §7Delete §cevery §7snapshot §8(irreversible)"
+  help-hint-1: "  §8In the snapshot menu: §7middle or Shift click"
+  help-hint-2: "  §8the restore button §7to return experience only"
 
 history:
   loading: "§7Loading history for §f{player}§7..."

@@ -87,6 +87,7 @@ public final class Main extends JavaPlugin {
         getServer().getPluginManager().registerEvents(new EventListener(this), this);
         getServer().getPluginManager().registerEvents(historyGUI, this);
 
+        unregisterNamespacedAlias("invlog");
         startAsyncWorker();
         getLogger().info(messages.get("console.enabled", "server", serverName));
     }
@@ -122,6 +123,32 @@ public final class Main extends JavaPlugin {
 
     public int getHistoryLimit() {
         return Math.max(1, getConfig().getInt("history-limit", 200));
+    }
+
+    /**
+     * Removes the automatic {@code <plugin>:<command>} alias that Bukkit registers
+     * alongside the command itself. It cannot be disabled through plugin.yml.
+     */
+    private void unregisterNamespacedAlias(String command) {
+        String alias = getDescription().getName().toLowerCase(Locale.ROOT) + ":" + command;
+        try {
+            java.lang.reflect.Field mapField =
+                    getServer().getPluginManager().getClass().getDeclaredField("commandMap");
+            mapField.setAccessible(true);
+            org.bukkit.command.SimpleCommandMap commandMap =
+                    (org.bukkit.command.SimpleCommandMap) mapField.get(getServer().getPluginManager());
+
+            java.lang.reflect.Field knownField =
+                    org.bukkit.command.SimpleCommandMap.class.getDeclaredField("knownCommands");
+            knownField.setAccessible(true);
+            @SuppressWarnings("unchecked")
+            Map<String, org.bukkit.command.Command> known =
+                    (Map<String, org.bukkit.command.Command>) knownField.get(commandMap);
+
+            known.remove(alias);
+        } catch (Throwable t) {
+            getLogger().fine("Could not remove the alias " + alias + ": " + t);
+        }
     }
 
     public void trackJoinTask(BukkitTask task) {
@@ -471,7 +498,7 @@ public final class Main extends JavaPlugin {
         }
 
         if (args.length == 0) {
-            sender.sendMessage(messages.get("command.usage"));
+            sendHelp(sender);
             return true;
         }
 
@@ -534,6 +561,32 @@ public final class Main extends JavaPlugin {
                 historyGUI.open((Player) sender, args[0]);
                 return true;
         }
+    }
+
+    private void sendHelp(CommandSender sender) {
+        sender.sendMessage(messages.get("command.help-line"));
+        sender.sendMessage(messages.get("command.help-header"));
+        sender.sendMessage("");
+
+        if (sender.hasPermission("invlog.use")) {
+            sender.sendMessage(messages.get("command.help-history"));
+            sender.sendMessage(messages.get("command.help-history-desc"));
+        }
+        if (sender.hasPermission("invlog.reload")) {
+            sender.sendMessage(messages.get("command.help-status"));
+            sender.sendMessage(messages.get("command.help-status-desc"));
+            sender.sendMessage(messages.get("command.help-reload"));
+            sender.sendMessage(messages.get("command.help-reload-desc"));
+        }
+        if (sender.hasPermission("invlog.wipe")) {
+            sender.sendMessage(messages.get("command.help-wipe"));
+            sender.sendMessage(messages.get("command.help-wipe-desc"));
+        }
+
+        sender.sendMessage("");
+        sender.sendMessage(messages.get("command.help-hint-1"));
+        sender.sendMessage(messages.get("command.help-hint-2"));
+        sender.sendMessage(messages.get("command.help-line"));
     }
 
     private void runWipeTask(CommandSender sender) {

@@ -56,6 +56,18 @@ command:
   wipe-done: "§aБаза данных очищена."
   wipe-error: "§cОчистка не удалась, подробности в консоли."
   wipe-interrupted: "§cОчистка прервана."
+  help-line: "§8§m                                                  "
+  help-header: "  §6§lInvLog §8· §7история инвентарей"
+  help-history: "  §e/invlog §f<ник>"
+  help-history-desc: "     §7Открыть историю снимков игрока"
+  help-status: "  §e/invlog status"
+  help-status-desc: "     §7Очередь записи, хранилище, имя сервера"
+  help-reload: "  §e/invlog reload"
+  help-reload-desc: "     §7Перечитать config.yml и messages.yml"
+  help-wipe: "  §c/invlog wipe"
+  help-wipe-desc: "     §7Удалить §cвсю §7историю §8(необратимо)"
+  help-hint-1: "  §8В меню снимка: §7колёсико или Shift+клик"
+  help-hint-2: "  §8по кнопке восстановления §7— вернуть только опыт"
 
 history:
   loading: "§7Загружаю историю для §f{player}§7..."

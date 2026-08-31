@@ -389,11 +389,7 @@ public final class InventoryHistoryGUI implements Listener {
                 if (slot == 27 && clicked.getType() == Material.ARROW) {
                     showContentsGUI(viewer, snap, false);
                 } else if (slot == 31 && clicked.getType() == Material.TOTEM_OF_UNDYING) {
-                    if (isExperienceClick(event)) {
-                        requestExperienceRestore(viewer, snap, true);
-                    } else {
-                        showConfirmRestoreGUI(viewer, snap, RestoreKind.ENDER, true);
-                    }
+                    showConfirmRestoreGUI(viewer, snap, RestoreKind.ENDER, true);
                 } else if (slot == 33 && clicked.getType() == Material.COMPASS) {
                     showCompareGUI(viewer, snap, true);
                 }
@@ -1085,13 +1081,16 @@ public final class InventoryHistoryGUI implements Listener {
         ItemStack item = new ItemStack(Material.TOTEM_OF_UNDYING);
         ItemMeta  meta = item.getItemMeta();
         meta.displayName(deserialize(msg.get(isEnder ? "restore.button-ender" : "restore.button-inventory")));
-        meta.lore(Arrays.asList(
+        List<Component> lore = new ArrayList<>(Arrays.asList(
                 deserialize(msg.get("restore.button-lore-1")),
                 deserialize(msg.get("restore.button-lore-2")),
                 deserialize(""),
-                deserialize(msg.get("restore.button-click")),
-                deserialize(msg.get("restore.button-experience-hint"))
+                deserialize(msg.get("restore.button-click"))
         ));
+        if (!isEnder) {
+            lore.add(deserialize(msg.get("restore.button-experience-hint")));
+        }
+        meta.lore(lore);
         item.setItemMeta(meta);
         return item;
     }
@@ -1159,8 +1158,10 @@ public final class InventoryHistoryGUI implements Listener {
                 if (!plugin.getDataFolder().exists()) {
                     plugin.getDataFolder().mkdirs();
                 }
-                try (java.io.FileWriter fw = new java.io.FileWriter(logFile, true);
-                     java.io.BufferedWriter bw = new java.io.BufferedWriter(fw)) {
+                try (java.io.Writer w = new java.io.OutputStreamWriter(
+                             new java.io.FileOutputStream(logFile, true),
+                             java.nio.charset.StandardCharsets.UTF_8);
+                     java.io.BufferedWriter bw = new java.io.BufferedWriter(w)) {
                     bw.write(logMessage);
                     bw.newLine();
                 }
