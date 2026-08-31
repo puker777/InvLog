@@ -66,8 +66,6 @@ command:
   help-reload-desc: "     §7Перечитать config.yml и messages.yml"
   help-wipe: "  §c/invlog wipe"
   help-wipe-desc: "     §7Удалить §cвсю §7историю §8(необратимо)"
-  help-hint-1: "  §8В меню снимка: §7колёсико или Shift+клик"
-  help-hint-2: "  §8по кнопке восстановления §7— вернуть только опыт"
 
 history:
   loading: "§7Загружаю историю для §f{player}§7..."

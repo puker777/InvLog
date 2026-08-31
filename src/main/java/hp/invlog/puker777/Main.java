@@ -584,8 +584,6 @@ public final class Main extends JavaPlugin {
         }
 
         sender.sendMessage("");
-        sender.sendMessage(messages.get("command.help-hint-1"));
-        sender.sendMessage(messages.get("command.help-hint-2"));
         sender.sendMessage(messages.get("command.help-line"));
     }
 

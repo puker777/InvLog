@@ -65,8 +65,6 @@ command:
   help-reload-desc: "     §7Reload config.yml and messages.yml"
   help-wipe: "  §c/invlog wipe"
   help-wipe-desc: "     §7Delete §cevery §7snapshot §8(irreversible)"
-  help-hint-1: "  §8In the snapshot menu: §7middle or Shift click"
-  help-hint-2: "  §8the restore button §7to return experience only"
 
 history:
   loading: "§7Loading history for §f{player}§7..."
